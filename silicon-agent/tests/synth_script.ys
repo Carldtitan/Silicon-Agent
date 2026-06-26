@@ -1,0 +1,7 @@
+# Yosys synthesis script for the ALU
+read_verilog design.v
+synth -top alu
+# Write JSON netlist (for DigitalJS / netlistsvg visualization)
+write_json alu_netlist.json
+# Print statistics
+stat

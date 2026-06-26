@@ -1,0 +1,175 @@
+/* SiliconAgent IDE root layout styles (Requirement 1). */
+
+.ide-root {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Body fills all available space below the connection banner. */
+.ide-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.ide-group {
+  width: 100%;
+  height: 100%;
+}
+
+.ide-panel {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Chat pane wrapper: hosts the collapse toggle floated over the ChatPanel. */
+.chat-pane-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.chat-pane-wrap__collapse {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2d2d2d;
+  color: #ccc;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.chat-pane-wrap__collapse:hover {
+  background: #3a3a3a;
+}
+
+/* Collapsed chat strip: a thin vertical bar with an expand button. */
+.chat-pane-collapsed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding-top: 6px;
+  background: #252526;
+  border-left: 1px solid #333;
+  overflow: hidden;
+}
+
+.chat-pane-collapsed__expand {
+  background: transparent;
+  color: #ccc;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.chat-pane-collapsed__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+/* Resize handle between columns (Requirement 1.5, v4 Separator). */
+.ide-separator {
+  flex: 0 0 6px;
+  background: var(--border);
+  cursor: col-resize;
+  transition: background-color 0.15s ease;
+}
+
+.ide-separator:hover,
+.ide-separator[data-separator]:hover {
+  background: var(--accent-border);
+}
+
+/* Vertical stacked layout for narrow viewports (Requirement 1.6). */
+.ide-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.ide-stack__pane {
+  flex: 1 0 0;
+  width: 100%;
+  min-height: 200px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ide-stack__pane:last-child {
+  border-bottom: none;
+}
+
+/* Placeholder pane content (replaced by real components in later tasks). */
+.pane-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+}
+
+.pane-placeholder__label {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+/* Connection-failure banner (Requirement 17.5). Pinned across the top so it is
+   visible above the IDE body without disrupting the layout below it. */
+.connection-banner {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background: #5a1d1d;
+  color: #fff;
+  font-size: 13px;
+  border-bottom: 1px solid #7a2a2a;
+}
+
+.connection-banner__retry {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.connection-banner__retry:hover {
+  background: rgba(255, 255, 255, 0.15);
+}

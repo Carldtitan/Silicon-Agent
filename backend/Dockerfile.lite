@@ -1,0 +1,50 @@
+# LITE production image — fast to build and push (NO OpenROAD/PDK).
+# Use this to deploy a working demo quickly: lint (Verilator), simulation
+# (Icarus + cocotb), synthesis (Yosys), and the 2D schematic all work.
+# run_layout() (3D place-and-route) returns a clean "OpenROAD not available"
+# error on this image — that's expected; the full Dockerfile adds OpenROAD.
+#
+#   docker build -f backend/Dockerfile.lite -t silicon-agent:lite backend
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+# EDA toolchain (Yosys, Verilator, Icarus) + Python, plus the system packages
+# that fix verilator (perl/FindBin) and cocotb (libpython3.10.so).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        yosys \
+        verilator \
+        iverilog \
+        python3 \
+        python3-pip \
+        python3-dev \
+        libpython3.10 \
+        libpython3.10-dev \
+        perl \
+        perl-modules-5.34 \
+        curl \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:/usr/lib
+
+WORKDIR /app
+
+COPY requirements.txt /app/requirements.txt
+RUN pip3 install --no-cache-dir -r /app/requirements.txt
+
+COPY . /app
+
+# Bundle the sky130 liberty file for real synthesis gate counts (best-effort;
+# synthesis falls back to generic gates if the download fails).
+RUN mkdir -p /app/pdk \
+    && (curl -fsSL -o /app/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib \
+        https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_sc_hd/master/timing/sky130_fd_sc_hd__tt_025C_1v80.lib \
+        || echo "WARNING: sky130 liberty download failed; synthesis will use generic gates")
+ENV SKY130_LIBERTY=/app/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+EXPOSE 8080
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]

@@ -1,0 +1,21 @@
+# Netlify deployment configuration for the SiliconAgent frontend.
+#
+# The frontend is a static Vite single-page application (Requirement 17.1):
+# `npm run build` emits static assets into `dist/` that Netlify serves directly
+# with no server-side runtime.
+#
+# Required build-time environment variables (Requirement 17.2 / 17.3):
+#   VITE_WS_URL   - backend WebSocket endpoint, e.g. wss://<agentbox-host>/ws
+#   VITE_API_URL  - backend REST API base URL, e.g. https://<agentbox-host>/api
+# Configure these under Site settings > Environment variables. The build fails
+# with a clear message if either is missing (see vite.config.ts).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA fallback: route all paths to index.html so client-side routing works.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

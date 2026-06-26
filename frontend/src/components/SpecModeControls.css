@@ -1,0 +1,75 @@
+/* SpecModeControls (Spec_Mode advanced controls) styles — Requirement 5.3, 5.4. */
+
+.spec-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spec-controls__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spec-controls__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+
+.spec-controls__input,
+.spec-controls__select {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 8px;
+  color: var(--text);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.spec-controls__input.is-invalid {
+  border-color: #dc2626;
+  outline: none;
+}
+
+.spec-controls__input:disabled,
+.spec-controls__select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.spec-controls__error {
+  margin: 0;
+  font-size: 11px;
+  color: #dc2626;
+}
+
+.spec-controls__triggers {
+  display: flex;
+  gap: 6px;
+}
+
+.spec-controls__trigger {
+  flex: 1 1 auto;
+  font: inherit;
+  font-size: 12px;
+  padding: 6px 8px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.spec-controls__trigger:hover:not(:disabled) {
+  background: var(--code-bg);
+}
+
+.spec-controls__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

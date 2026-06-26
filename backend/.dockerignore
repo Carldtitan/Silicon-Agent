@@ -1,0 +1,26 @@
+# Keep the image lean and avoid copying dev/test artifacts into /app.
+tests/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local config / VCS noise
+.git/
+.gitignore
+*.log
+.env
+.env.*
+
+# The image builds its own dependency layer from requirements.txt.
+Dockerfile
+.dockerignore
